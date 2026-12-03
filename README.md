@@ -6,8 +6,7 @@
 
 **Revenue planner, data tools, an operator handbook and a theme builder for a new white-label operator.**
 
-![version](https://img.shields.io/badge/version-0.4.2-FF5A1F)
-![status](https://img.shields.io/badge/status-proof%20of%20concept-141414)
+![status](https://img.shields.io/badge/status-proof%20of%20concept-FF5A1F)
 ![role](https://img.shields.io/badge/role-Satellite%20%C2%B7%20Vite-6B6862)
 ![backend tests](https://img.shields.io/badge/backend%20tests-279%20tests-1E8A5F)
 
