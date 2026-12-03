@@ -1,91 +1,122 @@
 <div align="center">
 
-# 🧰 Travel Rescue — Operator Toolkit
+<img src="./docs/brand/readme-banner.jpg" alt="Travel Rescue — Plan a market before you open it" width="100%" />
 
-**The B2B client toolbox: plan your revenue · import your data · generate your ops handbook · brand it.**
+# Travel Rescue · Operator toolkit
 
-![Type](https://img.shields.io/badge/type-B2B%20toolkit-4F46E5)
-![Stack](https://img.shields.io/badge/stack-Vite%20%2B%20React%20%2B%20TS-000020)
-![Styling](https://img.shields.io/badge/styling-Tailwind-38BDF8)
-![Runs](https://img.shields.io/badge/runs-100%25%20client--side-1E8A5F)
-![White-label](https://img.shields.io/badge/white--label-1%20config%20file-7A5AF8)
-![License](https://img.shields.io/badge/license-Proprietary-16161A)
+**Revenue planner, data tools, an operator handbook and a theme builder for a new white-label operator.**
 
-A standalone, **no-backend** SPA a B2B client uses to stand up and run their Travel Rescue deployment.
-Everything runs in the browser — no data leaves the page.
+![version](https://img.shields.io/badge/version-0.4.2-FF5A1F)
+![status](https://img.shields.io/badge/status-proof%20of%20concept-141414)
+![role](https://img.shields.io/badge/role-Satellite%20%C2%B7%20Vite-6B6862)
+![backend tests](https://img.shields.io/badge/backend%20tests-279%20tests-1E8A5F)
 
 </div>
 
----
+> [!NOTE]
+> **This is a proof of concept**, built end to end by one developer to show product and
+> engineering range: 8 apps on one real-time backend, white-label from day one, in
+> two brand editions. It is not a launched company. Cities, prices, reviews and brands on
+> screen are samples; payments are simulated.
 
-## Screenshots
+## The idea in one minute
 
-| Revenue estimator | Data importer |
+**The problem.** Millions of bags go astray every year, and the traveller standing at an
+empty carousel has the same problem every time: nothing to wear tonight, nothing to brush
+their teeth with, and a day of shopping ahead of them. The cause varies — the airline lost
+it, it was stolen while they looked the other way, it went over the side of a boat — the
+moment doesn't.
+
+**The answer.** A sealed, ready-packed rescue kit — clothes in their size, new toiletries,
+a charger, a bag — waiting at a café, hotel or locker nearby, or delivered, in about twenty
+minutes. When the luggage turns up, they reseal the kit and drop it at any point and the
+deposit comes back. Or they keep it and pay its full value. Nobody has to decide at the
+worst moment of their trip.
+
+**Why it can work.** Brands pay for a place in the kits, tier by tier — a captive,
+high-intent customer opening their product at exactly the moment they need it. And the hard
+part, a network of lockers and partner shops in every city, already exists: a luggage-storage
+network could carry the kits on shelves it already has, for the same travellers.
+
+## What this repository is
+
+Four tools for someone deciding whether to open a market, and then opening it:
+
+1. **Revenue planner** — a six-, twelve- or twenty-four-month projection from supply and price
+   assumptions, using the platform's real revenue lines: rental commission, delivery fees,
+   subscriptions and brand placements. Run-rate, break-even month, chart, CSV export.
+2. **Data importer** — paste rescue points from a spreadsheet, map the columns, validate, and
+   export the file the admin console imports.
+3. **Handbook generator** — a few operating choices in, an operator handbook out: daily, weekly
+   and monthly routines, deposits and damage, compliance, incidents.
+4. **Theme studio** — choose colours, mark and button style, preview them on a small app
+   surface, and export the theme the admin console takes for white-labelling.
+
+## Screens
+
+| Revenue planner | Data importer |
 |:---:|:---:|
-| <img src="./docs/screenshots/01-revenue.png" width="380" /> | <img src="./docs/screenshots/02-data.png" width="380" /> |
-| **Ops handbook generator** | **Theme studio (white-label)** |
-| <img src="./docs/screenshots/03-handbook.png" width="380" /> | <img src="./docs/screenshots/04-theme.png" width="380" /> |
+| <img src="./docs/screenshots/01-revenue.png" width="420" alt="Revenue planner" /> | <img src="./docs/screenshots/02-data.png" width="420" alt="Data importer" /> |
+| **Handbook generator** | **Theme studio** |
+| <img src="./docs/screenshots/03-handbook.png" width="420" alt="Operator handbook generator" /> | <img src="./docs/screenshots/04-theme.png" width="420" alt="Theme studio" /> |
 
-## Four tools
-
-1. **Revenue estimator** — projects a P&L over 6 / 12 / 24 months from your supply + pricing assumptions,
-   using the platform's *actual* revenue streams (rental commission, delivery fees, subscriptions,
-   sponsored placements). Run-rate, breakeven, monthly chart, CSV export.
-2. **Data importer** — paste a spreadsheet (CSV/TSV from Excel/Sheets), auto-map columns, validate, and
-   export **import-ready JSON** for the Admin console (rescue-point "spots").
-3. **Ops handbook generator** — turn a few operating parameters into a ready-to-use **operator handbook**
-   (daily/weekly/monthly runbook, deposits & damage, compliance, incident response) as Markdown.
-4. **Theme studio** — pick your brand colours, monogram and button style, **preview them live** on a mini
-   app surface, and **export the `tenants.theme` JSON** to paste into Admin → White-label. Brand your
-   deployment in minutes — the white-label story, made tangible.
-
-## Run
+## Run it
 
 ```bash
 npm install
-npm run dev      # http://localhost:5173
-npm run build    # static SPA → dist/  (deploy anywhere: Netlify, Vercel, S3, GitHub Pages)
+npm run dev        # http://localhost:5173
+npm run build      # static files in dist/ — host anywhere
 ```
 
-## White-label (≈10 minutes)
+It needs no backend. The toolkit's own name, colours and logo are set in
+[`src/branding.config.ts`](./src/branding.config.ts) and `tailwind.config.js`. Projections are
+indicative; tune the assumptions to the market.
 
-1. Edit **`src/branding.config.ts`** — product name, toolkit name, tagline, support email, currency,
-   monogram/logo.
-2. Match the brand colours in **`tailwind.config.js`**.
-3. Drop a logo in **`public/`** and set `logoSrc`.
+## The platform
 
-## Notes
+One Convex backend, owned by [travel-rescue-customer](https://github.com/plinkdev1/travel-rescue-customer), and the
+apps around it. Each app is its own repository and talks to the backend through one typed
+API file generated from the backend (261 public functions).
 
-- The revenue model mirrors `docs/BUSINESS-MODEL.md` in the ecosystem repo; tune the assumptions to your
-  market. Estimates are indicative.
-- The importer targets the most common operator import (spots); more targets (tiers, catalogue) drop in as
-  additional mappings.
+| Repository | For | Built with | What it does |
+|---|---|---|---|
+| [travel-rescue-customer](https://github.com/plinkdev1/travel-rescue-customer) | Travellers | Expo (iOS · Android · web) | customer app + backend |
+| [travel-rescue-partner](https://github.com/plinkdev1/travel-rescue-partner) | Rescue points: spot owners, agents, hosts | Expo (mobile) | rescue points |
+| [travel-rescue-driver](https://github.com/plinkdev1/travel-rescue-driver) | Couriers | Expo (mobile) | delivery and returns |
+| [travel-rescue-servicer](https://github.com/plinkdev1/travel-rescue-servicer) | Service partners | Expo (mobile) | inspection and refurbishment |
+| [travel-rescue-admin](https://github.com/plinkdev1/travel-rescue-admin) | Operators and brand partners | Next.js (web) | Admin and brand console |
+| [travel-rescue-internal-ops](https://github.com/plinkdev1/travel-rescue-internal-ops) | Platform staff | Vite (web) | Internal operations console |
+| **travel-rescue-operator-toolkit** (this repo) | New operators | Vite (web) | Operator toolkit |
+| [travel-rescue-website](https://github.com/plinkdev1/travel-rescue-website) | Visitors | Vite (web) | two editions |
 
-## License
+The same apps ship as a second brand, **Rebound**, in
+[rebound-ecosystem-bundle](https://github.com/plinkdev1/rebound-ecosystem-bundle); everything visual comes from the
+tenant's theme, so a new edition is configuration, not a fork. The whole family, with a
+screenshot tour of every surface, is in [travel-rescue-ecosystem](https://github.com/plinkdev1/travel-rescue-ecosystem).
 
-Proprietary — © 2026. No third-party trademarks; sample data is fictional.
+## Where it stands
 
-## 🎥 Walkthrough
+What is verified:
 
-A screen recording of the main flows is committed at
-[`docs/videos/toolkit-walkthrough.webm`](docs/videos/toolkit-walkthrough.webm) (1.1M). GitHub shows a **View raw**
-download for `.webm` files — click through to download and play. _(Optional: host it on YouTube/Loom and paste the
-link in the table below for an inline player.)_
+- The backend's 279 tests in 58 files run in memory with `convex-test`, and the type
+  checker passes in every app.
+- Real browser journeys drive the customer, partner, driver, servicer and admin apps against a
+  local backend: sign in, invitations, hand-overs, deliveries, inspections, money actions.
+- Sign-in is real (Convex Auth): every function finds the caller from the session, never from
+  an argument; each app has its own sign-in; staff join by invitation only.
 
-| Demo | What it shows | Hosted |
-|---|---|---|
-| **Operator toolkit** | Operator tools — revenue / data / handbook / theme studio | _(add link)_ |
+What is not done yet, on purpose and in writing
+([audit](https://github.com/plinkdev1/travel-rescue-customer/blob/main/docs/AUDIT-2026-11.md)):
 
-## 📄 Ownership & license
+- **Payments are simulated.** Stripe Connect is the proposed provider, pending the owner's
+  decision; exactly one provider is ever active per operator.
+- **Third-party keys are obfuscated, not encrypted**, in the Integrations table. Real
+  encryption comes before any real key is stored.
+- Tenant separation and money handling are being hardened in the order the audit sets.
 
-Proprietary software. Intellectual property is **retained by [Developer]**; **[Client]** holds a
-**perpetual license** to run, modify, and deploy it (see [`LICENSE`](LICENSE)). Your deployment, data,
-keys, and branding are yours. The builder's involvement ends at handover; ongoing support is a separate,
-optional contract. Full statement: [`docs/OWNERSHIP.md`](docs/OWNERSHIP.md).
+## Ownership
 
-## Status & roadmap
-
-**B2B toolkit — complete (client-only)** (v0.4.1). Part of the Travel Rescue ecosystem — the full, canonical status register (what's shipped ecosystem-wide and the standards/hardening backlog) lives in **`travel-rescue-customer/ROADMAP.md`**.
-
-- **Shipped here:** revenue estimator, data importer (CSV→spots), ops-handbook generator, and theme studio (white-label).
-- **Ahead (tracked centrally):** real auth, real payment capture, native mobile builds, and the trust/safety/compliance + testing/docs hardening backlog.
+© 2026 [plinkdev1](https://github.com/plinkdev1). All rights reserved. Shared for evaluation as a proof of concept;
+no licence to use, copy or deploy it is granted without written permission. Brand names inside
+the kits are fictional stand-ins. Payment-scheme and other third-party marks belong to their
+owners and appear only to show accepted payment methods.
