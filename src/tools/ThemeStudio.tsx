@@ -25,9 +25,9 @@ function Swatch({ label, value, onChange }: { label: string; value: string; onCh
 export default function ThemeStudio() {
   const [name, setName] = useState(branding.productName);
   const [monogram, setMonogram] = useState(branding.monogram);
-  const [primary, setPrimary] = useState("#4F46E5");
+  const [primary, setPrimary] = useState("#FF5A1F");
   const [accent, setAccent] = useState("#12A594");
-  const [ink, setInk] = useState("#16161A");
+  const [ink, setInk] = useState("#141414");
   const [btn, setBtn] = useState<Btn>("pill");
 
   const radius = RADIUS[btn];

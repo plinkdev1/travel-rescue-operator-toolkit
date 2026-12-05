@@ -5,9 +5,9 @@ export default {
     extend: {
       colors: {
         // Mirrors src/branding.config.ts — change there to rebrand.
-        brand: "#4F46E5",
+        brand: "#FF5A1F",
         brandsoft: "#EEF0FF",
-        ink: "#16161A",
+        ink: "#141414",
         subtle: "#6B6B76",
         line: "#E7E7EE",
         canvas: "#F6F7FB",
